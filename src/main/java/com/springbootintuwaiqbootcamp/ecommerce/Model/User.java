@@ -16,7 +16,8 @@ public class User {
 
     @NotEmpty(message = "password cannot be empty")
     @Size(min = 7, message = "password have to be more than 6 length long")
-    @Pattern(regexp = "^[A-Za-z0-9]+$\n")// check it please
+    @Pattern(regexp = "^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])(?=.*[!@#&()–\\[{}\\]:;',?/*~$^+=<>]).+$",
+            message = "Password must contain at least one letter, digit, symbol of !@#&()–[{}]:;',?/*~$^+=<>")// check it please
     private String password;
 
     @NotEmpty(message = "Email cannot be empty")

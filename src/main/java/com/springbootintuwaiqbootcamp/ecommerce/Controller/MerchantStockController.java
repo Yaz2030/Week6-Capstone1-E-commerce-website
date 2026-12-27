@@ -38,4 +38,37 @@ public class MerchantStockController {
         }
         return ResponseEntity.status(404).body(new ApiResponse("product by id selected not found"));
     }
+
+
+
+    @PutMapping("update/{id}")
+    public ResponseEntity<?> updateMerchantStock(@PathVariable String id,
+                                              @RequestBody @Valid MerchantStock merchantStock,
+                                              Errors errors){
+        if (errors.hasErrors()){
+            return ResponseEntity.status(400).body(errors.getFieldError().getDefaultMessage());
+        }
+        int result = merchantStockService.updateMerchantStock(id, merchantStock);
+
+        switch (result){
+            case 1:
+                return ResponseEntity.status(200).body(new ApiResponse("Merchant stock updated successfully"));
+            case 2:
+                return ResponseEntity.status(404).body(new ApiResponse("Merchant by id selected not found"));
+            case 3:
+                return ResponseEntity.status(404).body(new ApiResponse("product by id selected not found"));
+        }
+        return ResponseEntity.status(404).body(new ApiResponse("Merchant stock by id selected not found"));
+
+    }
+
+
+    @DeleteMapping("/delete/{id}")
+    public ResponseEntity<?> deleteMerchantStock(@PathVariable String id){
+        if (merchantStockService.deleteMerchantStock(id)){
+            return ResponseEntity.status(200).body(new ApiResponse("Merchant stock deleted successfully"));
+        }
+
+        return ResponseEntity.status(404).body(new ApiResponse("The Merchant stock with id selected not found "));
+    }
 }

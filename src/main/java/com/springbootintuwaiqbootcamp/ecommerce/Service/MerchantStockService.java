@@ -36,4 +36,40 @@ public class MerchantStockService {
         }
         return 3; // product by id selected not found
     }
+
+    public int updateMerchantStock(String id, MerchantStock merchantStock){
+        for (int i = 0; i < merchantStocks.size(); i++){
+            if (merchantStocks.get(i).getId().equalsIgnoreCase(id)){
+
+                for (Product product : productService.products){
+                    if (product.getId().equalsIgnoreCase(merchantStock.getProductID())){
+
+                        for (Merchant merchant : merchantService.merchants){
+                            if (merchant.getId().equalsIgnoreCase(merchantStock.getMerchantID())){
+                                merchantStock.setId(merchantStocks.get(i).getId());
+                                merchantStocks.set(i, merchantStock);
+                                return 1; // updated successfully
+                            }
+
+                        }
+                        return 2; // merchant by id selected not found
+                    }
+                }
+                return 3; // product by id selected not found
+
+            }
+        }
+        return 4; // merchantStock by id not found
+    }
+
+
+    public boolean deleteMerchantStock(String id){
+        for (MerchantStock merchantStock : merchantStocks){
+            if (merchantStock.getId().equalsIgnoreCase(id)){
+                merchantStocks.remove(merchantStock);
+                return true;
+            }
+        }
+        return false;
+    }
 }

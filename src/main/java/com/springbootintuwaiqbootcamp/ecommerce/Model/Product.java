@@ -1,6 +1,7 @@
 package com.springbootintuwaiqbootcamp.ecommerce.Model;
 
 import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
@@ -16,7 +17,7 @@ public class Product {
     @Size(min = 4, message = "Product name's length must be more than 3 characters")
     private String name;
 
-    @NotEmpty(message = "Price must not be empty")
+    @NotNull(message = "Price must not be empty")
     @Positive(message = "Price must be a positive number")
     private Double price;
 

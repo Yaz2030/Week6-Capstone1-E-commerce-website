@@ -1,9 +1,6 @@
 package com.springbootintuwaiqbootcamp.ecommerce.Model;
 
-import jakarta.validation.constraints.NotEmpty;
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.PositiveOrZero;
-import jakarta.validation.constraints.Size;
+import jakarta.validation.constraints.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 
@@ -20,7 +17,7 @@ public class MerchantStock {
     private String merchantID;
 
     @NotNull(message = "Stock must not be null")
-    @PositiveOrZero(message = "Stock must be positive or zero")
+    @Min(value = 11, message = "Stock must be at least more than 10")
     private Integer stock = 10; // at start = 10
 
 

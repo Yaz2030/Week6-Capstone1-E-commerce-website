@@ -4,7 +4,6 @@ import com.springbootintuwaiqbootcamp.ecommerce.Model.Category;
 import com.springbootintuwaiqbootcamp.ecommerce.Model.Product;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.DeleteMapping;
 
 import java.util.ArrayList;
 

@@ -71,4 +71,22 @@ public class MerchantStockController {
 
         return ResponseEntity.status(404).body(new ApiResponse("The Merchant stock with id selected not found "));
     }
+
+
+    @PutMapping("/add-stock/{merchantStockID}/{amount}")
+    public ResponseEntity<?> addStock(@PathVariable String merchantStockID, @PathVariable int amount){
+      String result = merchantStockService.addStock(merchantStockID, amount);
+
+       switch (result){
+           case "Non Merchant":
+            return ResponseEntity.status(404).body(new ApiResponse("Merchant with selected id not found"));
+            case "Non Product":
+            return ResponseEntity.status(404).body(new ApiResponse("Product with selected id not found"));
+            case "Non Merchant stock":
+            return ResponseEntity.status(404).body(new ApiResponse("Merchant Stock with selected id not found"));
+           case "amount must be positive":
+               return ResponseEntity.status(400).body(new ApiResponse("Amount must be positive to increase the stock"));
+       }
+       return ResponseEntity.status(200).body(new ApiResponse("Stock number added successfully by " + amount));
+    }
 }

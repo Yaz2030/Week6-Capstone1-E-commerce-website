@@ -72,4 +72,34 @@ public class MerchantStockService {
         }
         return false;
     }
+
+
+
+    //add more stocks by merchant and check about IDs of product and merchant
+    public String addStock(String merchantStockID, int amount){
+        for (MerchantStock merchantStock : merchantStocks){
+            if (merchantStock.getId().equalsIgnoreCase(merchantStockID)){
+
+                for (Product product : productService.products){
+                    if (product.getId().equalsIgnoreCase(merchantStock.getProductID())){
+
+                        for (Merchant merchant : merchantService.merchants){
+                            if(merchant.getId().equalsIgnoreCase(merchantStock.getMerchantID())){
+
+                                if (amount < 1){
+                                    return "amount must be positive";
+                                }
+
+                                merchantStock.setStock(merchantStock.getStock() + amount);
+                                return "Successful";
+                            }
+                        }
+                        return "Non Merchant";
+                    }
+                }
+                return "Non Product";
+            }
+        }
+        return "Non Merchant stock";
+    }
 }

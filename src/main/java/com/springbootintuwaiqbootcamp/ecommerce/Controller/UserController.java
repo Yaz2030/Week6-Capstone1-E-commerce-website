@@ -54,4 +54,29 @@ public class UserController {
         return ResponseEntity.status(404).body(new ApiResponse("User with selected id not found"));
 
     }
+
+
+    @PutMapping("/buy/{userID}/{productID}/{merchantID}")
+    public ResponseEntity<?> buyProduct(@PathVariable String userID,
+                                        @PathVariable String productID,
+                                        @PathVariable String merchantID){
+
+        int result = userService.buyProduct(userID, productID, merchantID);
+
+        switch (result){
+            case 1:
+                return ResponseEntity.status(400).body(new ApiResponse("There are no products in stock"));
+            case 2:
+                return ResponseEntity.status(400).body(new ApiResponse("The user has not enough money"));
+            case 4:
+                return ResponseEntity.status(404).body(new ApiResponse("Merchant stock with selected product and merchant not found"));
+            case 5:
+                return ResponseEntity.status(404).body(new ApiResponse("Merchant with selected id not found"));
+            case 6:
+                return ResponseEntity.status(404).body(new ApiResponse("Product with selected id not found"));
+            case 7:
+                return ResponseEntity.status(404).body(new ApiResponse("User with selected id not found"));
+        }
+        return ResponseEntity.status(200).body(new ApiResponse("User bought successfully"));
+    }
 }

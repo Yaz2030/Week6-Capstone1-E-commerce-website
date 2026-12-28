@@ -1,8 +1,11 @@
 package com.springbootintuwaiqbootcamp.ecommerce.Model;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import jakarta.validation.constraints.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
+
+import java.time.LocalDate;
 
 @Data
 @AllArgsConstructor
@@ -31,6 +34,19 @@ public class User {
     @NotNull(message = "Balance cannot be null")
     @Positive(message = "Balance must be positive")
     private Double balance;
+
+
+    //extra
+    @NotNull(message = "The registered date cannot be null")
+    @PastOrPresent(message = "The registered date must be in present or past only")
+    @JsonFormat(pattern = "yyyy-MM-dd")
+    private LocalDate registeredAt;
+
+    @NotNull(message = "Loyalty point cannot be null")
+    @PositiveOrZero(message = "Loyalty point must be zero or above")
+    private Integer loyaltyPoints;
+
+    private boolean frozen = false;
 
 
 }
